@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{80C5A6DA-443D-47CB-B24E-F941EC7959B9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Odl.Tools.VisualStudio</RootNamespace>
+    <AssemblyName>VS.StorageModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DependencyHandledProjectType.cs" />
+    <Compile Include="Formatting\AssemblyReferenceSegment.cs" />
+    <Compile Include="Formatting\CompileInclusionSegment.cs" />
+    <Compile Include="Formatting\ItemGroupSegment.cs" />
+    <Compile Include="Formatting\ProjectInclusionSegment.cs" />
+    <Compile Include="Formatting\ProjectReferenceSegment.cs" />
+    <Compile Include="Formatting\PropertyGroupSegment.cs" />
+    <Compile Include="Formatting\UnhandledProjectInclusion.cs" />
+    <Compile Include="Formatting\XmlTags.cs" />
+    <Compile Include="IO\DevEnvFile.cs" />
+    <Compile Include="Formatting\FileSegment.cs" />
+    <Compile Include="IO\FileFormatter.cs" />
+    <Compile Include="IO\LineFileFormatter.cs" />
+    <Compile Include="IO\ProjectSearcher.cs" />
+    <Compile Include="IO\RetrievalArgument.cs" />
+    <Compile Include="IO\RevisionLogSearcher.cs" />
+    <Compile Include="IO\Searcher_T.cs" />
+    <Compile Include="Formatting\XmlSegment.cs" />
+    <Compile Include="IO\XmlFileFormatter.cs" />
+    <Compile Include="ProjectType.cs" />
+    <Compile Include="ProjectTypeRegistry.cs" />
+    <Compile Include="EntityTypes.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="IO\Searcher.cs" />
+    <Compile Include="IO\SolutionSearcher.cs" />
+    <Compile Include="Formatting\UnkownFileSegment.cs" />
+    <Compile Include="IO\VSFileInfo.cs" />
+    <Compile Include="StorageExtensions.cs" />
+    <Compile Include="UnhandledProjectType.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VS.Common\VS.Common.csproj">
+      <Project>{65039738-7693-4f99-813e-ee6287a5bf9a}</Project>
+      <Name>VS.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

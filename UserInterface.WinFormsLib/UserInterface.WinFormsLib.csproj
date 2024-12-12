@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D095804B-AA24-44FB-9E16-E2931E937409}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Odl.Tools.Presentation</RootNamespace>
+    <AssemblyName>UserInterface.Lib</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UxTabControl">
+      <HintPath>..\Libs\UxTabControl.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\HistoryListController.cs" />
+    <Compile Include="Controllers\LayersTreeController.cs" />
+    <Compile Include="Controllers\ListController.cs" />
+    <Compile Include="Controllers\ProjectTreeController.cs" />
+    <Compile Include="Controllers\ReportsListController.cs" />
+    <Compile Include="Controllers\SolutionTreeController.cs" />
+    <Compile Include="Controllers\TreeControllers.cs" />
+    <Compile Include="Viewers\ReportViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\ReportViewer.Designer.cs">
+      <DependentUpon>ReportViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Viewers\HistoryElementViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\HistoryElementViewer.Designer.cs">
+      <DependentUpon>HistoryElementViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Viewers\LayerViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\LayerViewer.Designer.cs">
+      <DependentUpon>LayerViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Viewers\NamespaceEditPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\NamespaceEditPanel.Designer.cs">
+      <DependentUpon>NamespaceEditPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\NamespaceTreeController.cs" />
+    <Compile Include="Viewers\NodeViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\ProjectInclusionViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\ProjectInclusionViewer.Designer.cs">
+      <DependentUpon>ProjectInclusionViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Viewers\ProjectNodeViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\ProjectNodeViewer.Designer.cs">
+      <DependentUpon>ProjectNodeViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Viewers\SolutionNodeViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\SolutionNodeViewer.Designer.cs">
+      <DependentUpon>SolutionNodeViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\TreeController.cs" />
+    <Compile Include="Viewers\SourceFileViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Viewers\SourceFileViewer.Designer.cs">
+      <DependentUpon>SourceFileViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewFactory.cs" />
+    <Compile Include="IItemViewer.cs" />
+    <Compile Include="IVisualItem.cs" />
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TreeExtensions.cs" />
+    <Compile Include="Utility\ControlSettings.cs" />
+    <Compile Include="VisualItem.cs" />
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UserInterface.UserAgent\UserInterface.UserAgent.csproj">
+      <Project>{6fd3bb76-91b1-4e2c-83dd-41d5d94d891c}</Project>
+      <Name>UserInterface.Console</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.Common\VS.Common.csproj">
+      <Project>{65039738-7693-4f99-813e-ee6287a5bf9a}</Project>
+      <Name>VS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.ModelBuilder\VS.ModelBuilder.csproj">
+      <Project>{ddcf7501-e22b-4c3b-9b16-e064e01f515a}</Project>
+      <Name>VS.ModelBuilder</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.ObjectModel\VS.ObjectModel.csproj">
+      <Project>{4a0b2161-1397-4ec3-b7a0-d67e9c98eebc}</Project>
+      <Name>VS.ObjectModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.StorageModel\VS.StorageModel.csproj">
+      <Project>{80c5a6da-443d-47cb-b24e-f941ec7959b9}</Project>
+      <Name>VS.StorageModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\ReportViewer.resx">
+      <DependentUpon>ReportViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\HistoryElementViewer.resx">
+      <DependentUpon>HistoryElementViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\LayerViewer.resx">
+      <DependentUpon>LayerViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\NamespaceEditPanel.resx">
+      <DependentUpon>NamespaceEditPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\ProjectInclusionViewer.resx">
+      <DependentUpon>ProjectInclusionViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\ProjectNodeViewer.resx">
+      <DependentUpon>ProjectNodeViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\SolutionNodeViewer.resx">
+      <DependentUpon>SolutionNodeViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Viewers\SourceFileViewer.resx">
+      <DependentUpon>SourceFileViewer.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

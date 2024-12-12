@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{31C2CBB3-9E54-43A4-BAE8-0D5618EDC6B7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Odl.Tools.Presentation</RootNamespace>
+    <AssemblyName>EI.DepTool.UIApp</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>cabinet_open.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AttachedConsole.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Plugins\VS.Plugins.FileSystem\VS.Plugins.FileSystem.csproj">
+      <Project>{df1c54f3-eed8-451c-941b-5289d2bfaed4}</Project>
+      <Name>VS.Plugins.FileSystem</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugins\VS.Plugins.Svn\VS.Plugins.Svn.csproj">
+      <Project>{ef41130c-72b0-4324-a9c4-5ad54b2b20a3}</Project>
+      <Name>VS.Plugins.Svn</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UserInterface.UserAgent\UserInterface.UserAgent.csproj">
+      <Project>{6fd3bb76-91b1-4e2c-83dd-41d5d94d891c}</Project>
+      <Name>UserInterface.Console</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UserInterface.WinFormsLib\UserInterface.WinFormsLib.csproj">
+      <Project>{d095804b-aa24-44fb-9e16-e2931e937409}</Project>
+      <Name>UserInterface.WinFormsLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\UserInterface.Viewers\UserInterface.Viewers.csproj">
+      <Project>{6c98abe0-30a1-4924-b8a6-cb29deda4547}</Project>
+      <Name>UserInterface.Viewers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.Common\VS.Common.csproj">
+      <Project>{65039738-7693-4f99-813e-ee6287a5bf9a}</Project>
+      <Name>VS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.StorageModel\VS.StorageModel.csproj">
+      <Project>{80c5a6da-443d-47cb-b24e-f941ec7959b9}</Project>
+      <Name>VS.StorageModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="cabinet_open.ico" />
+    <Content Include="Layers\Demo.xml" />
+    <Content Include="Layers\G01.xml" />
+    <Content Include="Layers\Layers.xml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="TODO.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>XCOPY /DY $(ProjectDir)Layers\Layers.xml $(TargetDir).
+XCOPY /DY $(ProjectDir)Layers\Demo.xml $(TargetDir).
+XCOPY /DY $(ProjectDir)Layers\G??.xml $(TargetDir).</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

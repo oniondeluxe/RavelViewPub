@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LayerDefinitions>
+  <Suffixes>
+    <Suffix Name="Windows" />
+    <Suffix Name="Test" />
+    <Suffix Name="iOS" />
+    <Suffix Name="Droid" />
+    <Suffix Name="Mobile" />
+    <Suffix Name="Dummy" />
+  </Suffixes>
+  <Layers Base="./Src">
+    <!--<Layer Name="HasFourChildren"/>
+    <Layer Name="HasThreeChildren" Dependencies="Required"/>
+    <Layer Name="HasBadLayering"/>-->
+
+    <Layer Name="Shared" Policy="Inherit" Dependencies="ExplicitOnly">
+      <Layers>
+        <Layer Name="AppServices"/>
+        <Layer Name="Applications" Policy="InheritedLocked" Dependencies="Unrestricted"/>
+        <Layer Name="Framework"/>
+        <Layer Name="Infrastructure"/>
+        <Layer Name="Integration"/>
+        <Layer Name="Protocol"/>
+      </Layers>
+    </Layer>
+    <Layer Name="UserClients" Policy="Inherit" Dependencies="Unrestricted">
+      <Layers>
+        <Layer Name="Applications"/>
+        <Layer Name="Framework"/>
+        <Layer Name="Infrastructure" Policy="Inherit" Dependencies="ExplicitOnly"/>
+        <Layer Name="Integration"/>
+        <Layer Name="Modules"/>
+        <Layer Name="PresentationContexts"/>
+        <Layer Name="Web"/>
+      </Layers>
+    </Layer>
+    <Layer Name="Backend">
+      <Layers>
+        <Layer Name="Applications"/>
+        <Layer Name="Infrastructure"/>
+        <Layer Name="Integration"/>
+      </Layers>
+    </Layer>
+
+    <Layer Name="TrioSubSystems"></Layer>
+  </Layers>
+  <Dependencies>
+    <Dependency From="Backend" To="Shared" Impact="SubTree" />
+    <Dependency From="UserClients" To="Shared" Impact="LeavesOnly" />
+    <!--<Dependency From="UserClients.Applications" To="UserClients.Framework" />
+    <Dependency From="UserClients.Applications" To="Shared" />-->
+
+    <Dependency From="Shared.Integration" To="Shared.Protocol" Impact="SubTree"/>
+    <Dependency From="Shared.Infrastructure" To="Shared.Protocol" Impact="SubTree"/>
+    <Dependency From="Shared.Infrastructure" To="Shared.AppServices" Impact="SubTree"/>
+    <Dependency From="Shared.Framework" To="Shared.AppServices" Impact="SubTree"/>
+    <Dependency From="Shared.Framework" To="Shared.Infrastructure" Impact="SubTree"/>
+    <Dependency From="Shared.Framework" To="Shared.Protocol" Impact="SubTree"/>
+    <Dependency From="Shared.Framework" To="Shared.Framework" Impact="LeavesOnly"/>
+  </Dependencies>
+</LayerDefinitions>

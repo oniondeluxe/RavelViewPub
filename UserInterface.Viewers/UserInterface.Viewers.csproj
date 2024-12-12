@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6C98ABE0-30A1-4924-B8A6-CB29DEDA4547}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Odl.Tools.Presentation</RootNamespace>
+    <AssemblyName>UserInterface.Viewers</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AmbigousGuidsResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AmbigousGuidsResolutionPanel.Designer.cs">
+      <DependentUpon>AmbigousGuidsResolutionPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GuidMismatchResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GuidMismatchResolutionPanel.Designer.cs">
+      <DependentUpon>GuidMismatchResolutionPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InconclusiveSolutionResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="InconclusiveSolutionResolutionPanel.Designer.cs">
+      <DependentUpon>InconclusiveSolutionResolutionPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MissingTargetResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MissingTargetResolutionPanel.Designer.cs">
+      <DependentUpon>MissingTargetResolutionPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MismatchResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MismatchResolutionPanel.Designer.cs">
+      <DependentUpon>MismatchResolutionPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResolutionPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SubPanels.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\UserInterface.WinFormsLib\UserInterface.WinFormsLib.csproj">
+      <Project>{d095804b-aa24-44fb-9e16-e2931e937409}</Project>
+      <Name>UserInterface.WinFormsLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.Common\VS.Common.csproj">
+      <Project>{65039738-7693-4f99-813e-ee6287a5bf9a}</Project>
+      <Name>VS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.ObjectModel\VS.ObjectModel.csproj">
+      <Project>{4a0b2161-1397-4ec3-b7a0-d67e9c98eebc}</Project>
+      <Name>VS.ObjectModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.StorageModel\VS.StorageModel.csproj">
+      <Project>{80c5a6da-443d-47cb-b24e-f941ec7959b9}</Project>
+      <Name>VS.StorageModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AmbigousGuidsResolutionPanel.resx">
+      <DependentUpon>AmbigousGuidsResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GuidMismatchResolutionPanel.resx">
+      <DependentUpon>GuidMismatchResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InconclusiveSolutionResolutionPanel.resx">
+      <DependentUpon>InconclusiveSolutionResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MissingTargetResolutionPanel.resx">
+      <DependentUpon>MissingTargetResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MismatchResolutionPanel.resx">
+      <DependentUpon>MismatchResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ResolutionPanel.resx">
+      <DependentUpon>ResolutionPanel.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

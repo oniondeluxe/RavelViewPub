@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4A0B2161-1397-4EC3-B7A0-D67E9C98EEBC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Odl.Tools.VisualStudio.ObjectLibrary</RootNamespace>
+    <AssemblyName>VS.ObjectModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyReference.cs" />
+    <Compile Include="CodeRepository.cs" />
+    <Compile Include="CompileInclusion.cs" />
+    <Compile Include="CorruptProject.cs" />
+    <Compile Include="GuidReference.cs" />
+    <Compile Include="HistoryFact.cs" />
+    <Compile Include="LayerDefinition.cs" />
+    <Compile Include="LayerDependency.cs" />
+    <Compile Include="LayerRules.cs" />
+    <Compile Include="NamePartsLookup.cs" />
+    <Compile Include="Namespace.cs" />
+    <Compile Include="Parsing\IRepositoryBuilder.cs" />
+    <Compile Include="Project.cs" />
+    <Compile Include="ProjectInclusion.cs" />
+    <Compile Include="ProjectReference.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReferenceRetrievalArgument.cs" />
+    <Compile Include="ReferenceTracker.cs" />
+    <Compile Include="ReferenceUsageRecord.cs" />
+    <Compile Include="ReferrersIndexer.cs" />
+    <Compile Include="Reporting\ReportRecipe.cs" />
+    <Compile Include="Reporting\ReportRecipes.cs" />
+    <Compile Include="Solution.cs" />
+    <Compile Include="Targets\CompleteReferenceTarget.cs" />
+    <Compile Include="Targets\IncompleteReferenceTarget.cs" />
+    <Compile Include="Targets\IncompleteReferenceTargetWithGuid.cs" />
+    <Compile Include="Targets\IncompleteReferenceTargetWithMultiGuid.cs" />
+    <Compile Include="Targets\IncompleteReferenceTargetWithPath.cs" />
+    <Compile Include="Targets\InvalidReferenceTarget.cs" />
+    <Compile Include="Targets\ReferenceTarget.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\VS.Common\VS.Common.csproj">
+      <Project>{65039738-7693-4f99-813e-ee6287a5bf9a}</Project>
+      <Name>VS.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\VS.StorageModel\VS.StorageModel.csproj">
+      <Project>{80c5a6da-443d-47cb-b24e-f941ec7959b9}</Project>
+      <Name>VS.StorageModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

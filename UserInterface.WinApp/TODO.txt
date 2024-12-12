@@ -1,0 +1,27 @@
+﻿
+
+
+Switch av högerpanel när man byter flik
+Solutions inluderas två gånger (G + L)
+Projekt och solutions borde ha olika ikoner
+
+Layers fungerar bara på basnivån i sökhierarkin
+Gör layers-reglerna mera generella
+
+
+
+  <![CDATA[
+     
+     Detta kan man konfigurera
+     För mitt eget träd - hur måste beroenden mot andra träd vara definerade?
+     Hur ska mina policier propagera neråt i mitt träd?
+     Grunt eller djupt?
+     Var ska andras beroende som pekar hit, landa? I löven enbart eller i alla noder?
+     
+     Grundregler:
+     Ett beroende från en nod får bara förekomma mot högst en nod i det andra trädet
+          
+     Resultat: 
+     Layer.PossibleLayers[]     
+     
+     ]]>

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LayerDefinitions>
+  <Layers>
+
+    <Layer Name="L1">
+      <Layers>
+        <Layer Name ="L11">
+        </Layer>
+        <Layer Name ="L12">
+        </Layer>
+      </Layers>
+    </Layer>
+
+    <Layer Name="L2" Policy="Inherit" Dependencies="ExplicitOnly">
+      <Layers>
+        <Layer Name ="L21">
+          <Layers>
+            <Layer Name ="L211">
+            </Layer>
+            <Layer Name ="L212">
+            </Layer>
+          </Layers>
+        </Layer>
+        <Layer Name ="L22" >
+          <Layers>
+            <Layer Name ="L221">
+            </Layer>
+            <Layer Name ="L222">
+            </Layer>
+            <Layer Name ="L223">
+            </Layer>
+          </Layers>
+        </Layer>
+        <Layer Name ="L23">
+        </Layer>
+      </Layers>
+    </Layer>
+
+    <Layer Name="L3">
+      <Layers>
+        <Layer Name ="L31">
+        </Layer>
+        <Layer Name ="L32">
+          <Layers>
+            <Layer Name ="L321">
+            </Layer>
+            <Layer Name ="L322">
+            </Layer>
+            <Layer Name ="L323">
+            </Layer>
+          </Layers>
+        </Layer>
+      </Layers>
+    </Layer>
+  </Layers>
+  <Dependencies>
+    <Dependency From="L2.L22.L223" To="L2.L22.L222" />
+    <Dependency From="L2" To="L3" Impact="SubTree" />
+    <!--<Dependency From="L1.L12" To="L3" Impact="LeavesOnly" Comment="G05"/>-->
+  </Dependencies>
+</LayerDefinitions>
